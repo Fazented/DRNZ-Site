@@ -1,0 +1,85 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
+  theme: {
+    extend: {
+      colors: {
+       'text': {
+         50: '#f2f2f2',
+         100: '#e6e6e6',
+         200: '#cccccc',
+         300: '#b3b3b3',
+         400: '#999999',
+         500: '#808080',
+         600: '#666666',
+         700: '#4d4d4d',
+         800: '#333333',
+         900: '#1a1a1a',
+         950: '#0d0d0d',
+       },
+       'background': {
+         50: '#fefefe',
+         100: '#fdfdfd',
+         200: '#fbfbfe',
+         300: '#f8f8fb',
+         400: '#f5f5f8',
+         500: '#f2f2f5',
+         600: '#e6e6e9',
+         700: '#d9d9dc',
+         800: '#cccccf',
+         900: '#bfbfc2',
+         950: '#b3b3b6',
+       },
+       'primary': {
+         50: '#ffe5e5',
+         100: '#ffcccc',
+         200: '#ff9999',
+         300: '#ff6666',
+         400: '#ff3333',
+         500: '#d10000',
+         600: '#b30000',
+         700: '#990000',
+         800: '#800000',
+         900: '#660000',
+         950: '#4d0000',
+       },
+       'secondary': {
+         50: '#fff5f5',
+         100: '#ffe0e0',
+         200: '#ffcccc',
+         300: '#ffb3b3',
+         400: '#ff9999',
+         500: '#ff8080',
+         600: '#ff6666',
+         700: '#ff4d4d',
+         800: '#ff3333',
+         900: '#ff1a1a',
+         950: '#ff0000',
+       },
+       'accent': {
+         50: '#f2f2f2',
+         100: '#e6e6e6',
+         200: '#cccccc',
+         300: '#b3b3b3',
+         400: '#999999',
+         500: '#808080',
+         600: '#666666',
+         700: '#4d4d4d',
+         800: '#454545',
+         900: '#333333',
+         950: '#1a1a1a',
+       },
+      },
+      fontFamily: {
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        serif: ['"Inter"', 'Georgia', 'serif'],
+      },
+    },
+  },
+  plugins: [
+    require('@tailwindcss/typography'),
+  ],
+};
+
+
+
