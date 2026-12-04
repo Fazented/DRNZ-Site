@@ -13,7 +13,7 @@ import { featuredEvent, pastEvents } from "../../data/events.js";
     </a>
   </div></section>
   <section class="archive-section"><div class="container">
-    <div class="archive-heading"><div><p class="eyebrow">THE ARCHIVE</p><h2>Past Opens</h2></div><p>Results, photos and the people behind each race.<br />Each year has its own event record.</p></div>
+    <div class="archive-heading"><div><p class="eyebrow">THE ARCHIVE</p><h2>Past Opens</h2></div><p></p></div>
     <div class="archive-list">{pastEvents.map((event) => <a class="archive-row" href={`/events/${event.id}`}><span class="archive-year">{event.year}</span><span class="archive-name">New Zealand Open</span><span class="archive-place">{event.location}</span><span class="archive-arrow">↗</span></a>)}</div>
   </div></section>
 </BaseLayout>

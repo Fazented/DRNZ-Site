@@ -10,7 +10,7 @@ const isUpcoming = event.status === "upcoming";
 ---
 
 <BaseLayout title={`${event.year} New Zealand Open | Drone Racing New Zealand`} description={event.summary} image={{ url: event.image, alt: `${event.year} New Zealand Open` }} type="article">
-  <section class="event-detail-hero" style={`--event-image: url('${event.image}')`}><div class="container event-detail-content"><a class="back-link" href="/events">← ALL EVENTS</a><p class="eyebrow"><span class="signal-dot"></span> {event.label}</p><h1>New Zealand<br /><span>Open.</span></h1><p>{event.dateLabel} <span class="hero-divider">/</span> {event.location}</p></div></section>
+  <section class="event-detail-hero" style={`--event-image: url('${event.image}')`}><div class="container event-detail-content"><a class="back-link" href="/events">← ALL EVENTS</a><h1>New Zealand<br /><span>Open.</span></h1><p>{event.dateLabel} <span class="hero-divider">/</span> {event.location}</p></div></section>
   <section class="section section-light detail-section"><div class="container detail-grid">
     <article class="event-story"><p class="eyebrow eyebrow-dark">{isUpcoming ? "THE NEXT NATIONAL GRID" : "FROM THE ARCHIVE / " + event.year}</p><h2>{event.title}<br />{event.year}</h2><p class="story-lead">{event.summary}</p>
       {event.details?.length > 0 && <div class="detail-notes">{event.details.map((detail) => <p>{detail}</p>)}</div>}
