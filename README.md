@@ -1,5 +1,8 @@
 # Drone Racing NZ Website
 
+Warning: vibe coded garbage below
+
+
 A modern, responsive website for the New Zealand drone racing community. Built with Astro and Tailwind CSS.
 
 ## Tech Stack
