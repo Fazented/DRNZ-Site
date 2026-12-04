@@ -8,112 +8,108 @@ A modern, responsive website for the New Zealand drone racing community. Built w
 ## Tech Stack
 
 - [Astro](https://astro.build/) - Static site generator
-- [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
-- [TypeScript](https://www.typescriptlang.org/) - Type safety
-- [Date-fns](https://date-fns.org/) - Date utilities
+- [Tailwind CSS](https://tailwindcss.com/) - Styling
+- JavaScript and Astro components
 
 ## Getting Started
 
-### Prerequisites
+### Requirements
 
-- Node.js 18+ 
-- npm or yarn
+- Node.js 18 or later
+- npm
 
-### Installation
+### Run the site locally
 
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd drone-racing-website
-```
+From the project folder, install dependencies and start Astro:
 
-2. Install dependencies:
 ```bash
 npm install
-```
-
-3. Start the development server:
-```bash
 npm run dev
 ```
 
-4. Open your browser and navigate to `http://localhost:4321`
+Open the local address printed in the terminal, usually `http://localhost:4321`.
 
-### Building for Production
+### Build and preview
+
+Build the static site into `dist/`:
 
 ```bash
 npm run build
 ```
 
-The built site will be in the `dist/` directory.
-
-### Preview Production Build
+Preview that build locally:
 
 ```bash
 npm run preview
 ```
 
-## Project Structure
+## Site map
 
+Pages are regular `.astro` files in `src/pages/`. The filename determines the page URL.
+
+- `index.astro` — home page (`/`)
+- `clubs.astro` — club directory (`/clubs`)
+- `rzdr.astro` — Red Zone Drone Racing (`/rzdr`)
+- `drw.astro` — Drone Racing Wellington (`/drw`)
+- `mach1.astro` — Mach1 FPV Club (`/mach1`)
+- `events/index.astro` — New Zealand Open and past event archive (`/events`)
+- `events/[slug].astro` — shared detail-page template for event records
+
+The shared site layout is `src/layouts/BaseLayout.astro`. Header, navigation and footer live in `src/components/Global/`. Main styling is in `src/assets/styles/global.css`.
+
+## Editing club pages
+
+Each club has a Markdown file in `src/content/clubs/`:
+
+- `rzdr.md`
+- `drw.md`
+- `mach1.md`
+
+The frontmatter at the top controls the club name, short name, region, card description, image paths and external links. The Markdown body below the second `---` is the full club description. Use normal Markdown for headings, links, lists and emphasis.
+
+The home page club cards, `/clubs` directory and each club page read from these Markdown files. Edit a club once and the shared details update everywhere.
+
+For example, a club file looks like this:
+
+```md
+---
+name: Example FPV Club
+short: Example Club
+region: Wellington
+shortDescription: A short sentence shown on cards.
+logo: /uploads/clubs/example-logo.png
+membersPhoto: /uploads/clubs/example-members.jpg
+links:
+  - label: Club website
+    url: https://example.com
+---
+
+Write the longer club description here. It supports **Markdown formatting**.
 ```
-src/
-├── components/          # Reusable components
-│   ├── Global/         # Header, Footer, Navigation
-│   ├── Sections/       # Page sections
-│   └── UI/            # UI components
-├── layouts/            # Page layouts
-├── pages/             # Astro pages
-├── assets/            # Static assets
-└── utils/             # Utility functions
-```
 
-## Customization
+## Images
 
-### Colors
+Put shared site images in `public/uploads/`. Club logos and member photos go in `public/uploads/clubs/`. Use the image paths in each club Markdown file to select the right files.
 
-The color scheme can be customized in `tailwind.config.cjs`:
+The current site uses these shared image files:
 
-```javascript
-colors: {
-  primary: {
-    // Your primary color palette
-  },
-  secondary: {
-    // Your secondary color palette
-  },
-  accent: {
-    // Your accent color palette
-  }
-}
-```
+- `public/uploads/drnz.png` — DRNZ logo
+- `public/uploads/clubs.webp` — club directory hero image
+- `public/uploads/events.webp` — events page hero image
 
-### Content
+## Editing events
 
-- Update page content in the respective `.astro` files
-- Modify navigation in `src/components/Global/Navigation.astro`
-- Update footer links in `src/components/Global/Footer.astro`
+Event records are in `src/data/events.js`. Each record controls the title, year, date, venue, summary, sponsors and photo gallery. The events listing uses this data to show the featured Open and past Opens. Each event ID becomes its detail URL, for example `nz-open-2027` maps to `/events/nz-open-2027`.
 
-### Images
+Add images to `public/uploads/` and use their paths in the event record. Add sponsors to `sponsors` and gallery entries to `gallery`.
 
-- Place images in the `public/uploads/` directory
-- Update image references in components and pages
+## Navigation and footer
+
+Edit the links in `src/components/Global/Navigation.astro` and `src/components/Global/Footer.astro`.
 
 ## Deployment
 
-This site can be deployed to any static hosting service:
-
-- **Netlify**: Connect your repository and build with `npm run build`
-- **Vercel**: Connect your repository and build with `npm run build`
-- **GitHub Pages**: Use the GitHub Actions workflow
-- **AWS S3**: Upload the `dist/` folder contents
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
+Run `npm run build` and deploy the contents of `dist/` to a static hosting service. The Astro site is configured with `https://droneracing.nz` as its canonical site URL.
 
 ## License
 
