@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { frontmatter as club, Content } from "../content/clubs/drw.md";
 ---
-<BaseLayout title="Drone Racing Wellington | Drone Racing New Zealand" description="Find Drone Racing Wellington in the national club directory.">
-  <head><meta http-equiv="refresh" content="0;url=/clubs#drw" /></head>
-  <main class="section section-light"><div class="container"><h1>Drone Racing Wellington</h1><p>Taking you to the national club directory.</p><a href="/clubs#drw">Open the club directory →</a></div></main>
+<BaseLayout title={`${club.name} | Drone Racing New Zealand`} description={club.shortDescription}>
+  <section class="page-hero club-detail-hero"><div class="container page-hero-content"><a class="back-link" href="/clubs">← ALL CLUBS</a><h1>{club.name}</h1><p>{club.region}</p></div></section>
+  <section class="section section-light club-profile"><div class="container"><div class="club-profile-grid"><div class="club-logo-panel"><img src={club.logo} alt={`${club.name} logo`} /></div><figure class="club-members-panel"><img src={club.membersPhoto} alt={`${club.name} members`} /><figcaption>{club.name}</figcaption></figure></div><h2>{club.short}</h2><div class="prose club-description"><Content /></div><div class="club-links">{club.links.map((link) => <a class="button button-red" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</div></div></section>
 </BaseLayout>
