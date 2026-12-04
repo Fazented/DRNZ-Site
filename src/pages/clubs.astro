@@ -7,5 +7,5 @@ const clubs = [rzdr, drw, mach1];
 ---
 <BaseLayout title="Find a Drone Racing Club | Drone Racing New Zealand" description="Find FPV racing clubs in Canterbury, Wellington and Auckland.">
   <section class="page-hero page-hero-clubs"><div class="container page-hero-content"><h1>Local crews.<br /><span>National pace.</span></h1><p>Choose a club to learn more.</p></div></section>
-  <section class="section section-light directory-section"><div class="container"><div class="club-directory">{clubs.map((club) => <article class="club-card"><div class="club-card-top"><span>{club.short}</span><span>{club.region}</span></div><h3>{club.name}</h3><p>{club.shortDescription}</p><a href={`/${club.id}`}>Club page <span>↗</span></a></article>)}</div></div></section>
+  <section class="section section-light directory-section"><div class="container"><div class="club-directory">{clubs.map((club) => <article class="club-card"><div class="club-card-top"><span>{club.short}</span><span>{club.region}</span></div><h3>{club.name}</h3><p>{club.shortDescription}</p><a href={`/clubs/${club.short.toLowerCase()}/`}>Club page <span>↗</span></a></article>)}</div></div></section>
 </BaseLayout>

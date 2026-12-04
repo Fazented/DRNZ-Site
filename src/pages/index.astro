@@ -55,7 +55,7 @@ const clubs = [rzdr, drw, mach1];
         <a class="text-link" href="/clubs">Meet the clubs <span>↗</span></a>
       </div>
       <div class="club-strip">
-        {clubs.map((club) => <a class="club-strip-card" href={`/${club.id}`}><span class="club-number">{club.region}</span><strong>{club.short}</strong><span>{club.name} <b>↗</b></span><small>{club.shortDescription}</small></a>)}
+        {clubs.map((club) => <a class="club-strip-card" href={`/clubs/${club.short.toLowerCase()}/`}><span class="club-number">{club.region}</span><strong>{club.short}</strong><span>{club.name} <b>↗</b></span><small>{club.shortDescription}</small></a>)}
       </div>
     </div>
   </section>
