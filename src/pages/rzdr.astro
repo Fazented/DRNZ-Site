@@ -1,8 +1,0 @@
----
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { frontmatter as club, Content } from "../content/clubs/rzdr.md";
----
-<BaseLayout title={`${club.name} | Drone Racing New Zealand`} description={club.shortDescription}>
-  <section class="page-hero club-detail-hero"><div class="container page-hero-content"><a class="back-link" href="/clubs">← ALL CLUBS</a><h1>{club.name}</h1><p>{club.region}</p></div></section>
-  <section class="section section-light club-profile"><div class="container"><div class="club-profile-grid"><div class="club-logo-panel"><img src={club.logo} alt={`${club.name} logo`} /></div><figure class="club-members-panel"><img src={club.membersPhoto} alt={`${club.name} members`} /><figcaption>{club.name}</figcaption></figure></div><h2>{club.short}</h2><div class="prose club-description"><Content /></div><div class="club-links">{club.links.map((link) => <a class="button button-red" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</div></div></section>
-</BaseLayout>
