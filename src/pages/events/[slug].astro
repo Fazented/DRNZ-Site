@@ -1,113 +1,24 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PostLayout from "../../layouts/PostLayout.astro";
-import Button from "../../components/UI/Button.astro";
-import { events, getEventBySlug } from "../../data/events";
-import { formatDate } from "../../utils/dateUtils";
+import { events } from "../../data/events.js";
 
-// Generate static paths for all events
-export async function getStaticPaths() {
-  return events.map(event => ({
-    params: { slug: event.id },
-    props: { event },
-  }));
+export function getStaticPaths() {
+  return events.map((event) => ({ params: { slug: event.id }, props: { event } }));
 }
-
-// Get the event data
 const { event } = Astro.props;
-
-// Format the dates for display
-const formattedDate = formatDate(event.date);
-
-// Determine if event is in the future
-const isFutureEvent = new Date(event.date) > new Date();
+const isUpcoming = event.status === "upcoming";
 ---
 
-<BaseLayout
-  title={`${event.title} - Events - Drone Racing NZ`}
-  description={event.summary}
-  image={{ url: event.image, alt: event.title }}
-  type="article"
->
-  <PostLayout
-    title={event.title}
-    description={event.summary}
-    image={{ url: event.image, alt: event.title }}
-    date={event.date}
-    tags={event.tags}
-    type="event"
-  >
-    <!-- Event Details -->
-    <div class="bg-gray-50 rounded-lg p-6 mb-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <h3 class="text-lg font-bold mb-2">Date & Time</h3>
-          <div class="flex items-start mb-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 mt-0.5 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            <div>
-              <p>{formattedDate}</p>
-              {event.time && <p>{event.time}</p>}
-            </div>
-          </div>
-        </div>
-        
-        <div>
-          <h3 class="text-lg font-bold mb-2">Location</h3>
-          <div class="flex items-start">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 mt-0.5 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <p>{event.location}</p>
-          </div>
-        </div>
-      </div>
-      
-      {
-        isFutureEvent && event.registrationRequired && (
-          <div class="mt-6 pt-6 border-t border-gray-200">
-            <h3 class="text-lg font-bold mb-3">Registration</h3>
-            <p class="mb-4">Registration is required for this event.</p>
-            
-            {event.registrationLink ? (
-              <Button href={event.registrationLink} target="_blank" variant="primary">
-                Register Now
-              </Button>
-            ) : (
-              <Button href="/contact?subject=Event+Registration" variant="primary">
-                Contact Us to Register
-              </Button>
-            )}
-          </div>
-        )
-      }
-    </div>
-    
-    <!-- Event Content -->
-    <article class="prose prose-lg max-w-none prose-headings:text-gray-900 prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl prose-h4:text-lg prose-p:text-gray-700 prose-li:text-gray-700 prose-strong:text-gray-900 prose-a:text-primary-600 hover:prose-a:text-primary-700">
-      <p>{event.summary}</p>
-      <p>Join us for this exciting drone racing event. Whether you're a beginner or experienced pilot, this event offers something for everyone.</p>
+<BaseLayout title={`${event.year} New Zealand Open | Drone Racing New Zealand`} description={event.summary} image={{ url: event.image, alt: `${event.year} New Zealand Open` }} type="article">
+  <section class="event-detail-hero" style={`--event-image: url('${event.image}')`}><div class="container event-detail-content"><a class="back-link" href="/events">← ALL EVENTS</a><p class="eyebrow"><span class="signal-dot"></span> {event.label}</p><h1>New Zealand<br /><span>Open.</span></h1><p>{event.dateLabel} <span class="hero-divider">/</span> {event.location}</p></div></section>
+  <section class="section section-light detail-section"><div class="container detail-grid">
+    <article class="event-story"><p class="eyebrow eyebrow-dark">{isUpcoming ? "THE NEXT NATIONAL GRID" : "FROM THE ARCHIVE / " + event.year}</p><h2>{event.title}<br />{event.year}</h2><p class="story-lead">{event.summary}</p>
+      {event.details?.length > 0 && <div class="detail-notes">{event.details.map((detail) => <p>{detail}</p>)}</div>}
+      {event.gallery?.length > 0 && <section class="event-gallery"><h3>Race gallery</h3><div class="gallery-grid">{event.gallery.map((photo) => <figure><img src={photo.src} alt={photo.alt} /><figcaption>{photo.caption}</figcaption></figure>)}</div></section>}
     </article>
-    
-    <!-- Action Buttons -->
-    <div class="mt-12 flex flex-wrap gap-4">
-      {
-        isFutureEvent && event.registrationLink && (
-          <Button href={event.registrationLink} target="_blank" variant="primary">
-            Register for This Event
-          </Button>
-        )
-      }
-      
-      <Button href="/events" variant="outline">
-        Back to All Events
-      </Button>
-      
-      <Button href="/contact?subject=Event+Inquiry" variant="outline">
-        Questions? Contact Us
-      </Button>
-    </div>
-  </PostLayout>
+    <aside class="event-facts"><p class="eyebrow">EVENT DETAILS</p><dl><div><dt>WHEN</dt><dd>{event.dateLabel}</dd></div><div><dt>WHERE</dt><dd>{event.location}</dd></div><div><dt>EVENT</dt><dd>New Zealand Open</dd></div></dl>
+      {event.sponsors?.length > 0 && <div class="sponsor-box"><p class="eyebrow">WITH THANKS TO</p><div class="sponsor-list">{event.sponsors.map((sponsor) => <a href={sponsor.url} target="_blank" rel="noopener noreferrer">{sponsor.name} <span>↗</span></a>)}</div></div>}
+      {isUpcoming && <a class="button button-red detail-register" href={event.registrationLink} target="_blank" rel="noopener noreferrer">Event updates <span>↗</span></a>}
+    </aside>
+  </div></section>
 </BaseLayout>

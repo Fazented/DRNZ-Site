@@ -1,43 +1,19 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHeader from "../../components/Sections/PageHeader.astro";
-import EventList from "../../components/Sections/EventList.astro";
-import { events } from "../../data/events";
+import { featuredEvent, pastEvents } from "../../data/events.js";
 ---
 
-<BaseLayout 
-  title="Events - Drone Racing NZ"
-  description="Join us for exciting drone racing events, practice sessions, and competitions throughout New Zealand."
->
-  <PageHeader 
-    title="Events & Races"
-    subtitle="Join us for thrilling drone racing competitions and practice sessions"
-    backgroundImage="/uploads/events-header-bg.webp"
-  />
-  
-  <!-- Events List -->
-  <EventList count={6} />
-  
-  
-  <!-- Call to Action -->
-  <section class="py-16 bg-background-200">
-    <div class="container">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Join the Action?</h2>
-        <p class="text-xl text-text-600 mb-8">
-          Whether you're a beginner or an experienced pilot, there's an event for you. Join our community and experience the thrill of drone racing.
-        </p>
-        
-        <div class="flex flex-wrap justify-center gap-4">
-          <a href="/contact" class="inline-flex items-center justify-center px-6 py-3 text-base font-medium text-white bg-primary-500 rounded-md shadow-sm hover:bg-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2">
-            Get Started
-          </a>
-          
-          <a href="/about-us" class="inline-flex items-center justify-center px-6 py-3 text-base font-medium text-text-700 bg-background-200 border border-accent-300 rounded-md shadow-sm hover:bg-background-300 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2">
-            Learn More
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+<BaseLayout title="Events & New Zealand Open | Drone Racing New Zealand" description="Follow the 2027 New Zealand Open and explore the archive of past national FPV racing events.">
+  <section class="page-hero page-hero-events"><div class="container page-hero-content"><p class="eyebrow"><span class="signal-dot"></span> THE NATIONAL RACE CALENDAR</p><h1>New Zealand<br /><span>Open.</span></h1><p>One national event. A growing archive of the races that got us here.</p></div></section>
+  <section class="section section-light event-page-feature"><div class="container">
+    <div class="section-heading"><div><p class="eyebrow eyebrow-dark">UP NEXT / {featuredEvent.year}</p><h2>The start line<br class="mobile-break" /> is in Auckland.</h2></div><p class="heading-copy">Join pilots from across Aotearoa for three days of racing at Mach1FPV.</p></div>
+    <a class="event-feature" href={`/events/${featuredEvent.id}`}>
+      <div class="event-photo"><img src={featuredEvent.image} alt="FPV race drones lined up at a New Zealand race" /><span class="photo-tag">12—14 FEBRUARY 2027</span></div>
+      <div class="event-feature-copy"><div class="event-kicker">KŪMEŪ · AUCKLAND <span>↗</span></div><h3>2027<br />New Zealand<br />Open</h3><div class="event-meta"><span>MACH1FPV</span><span>TITLE SPONSOR · KIWIQUADS</span></div><div class="event-link">Event details <span>→</span></div></div>
+    </a>
+  </div></section>
+  <section class="archive-section"><div class="container">
+    <div class="archive-heading"><div><p class="eyebrow">THE ARCHIVE</p><h2>Past Opens</h2></div><p>Results, photos and the people behind each race.<br />Each year has its own event record.</p></div>
+    <div class="archive-list">{pastEvents.map((event) => <a class="archive-row" href={`/events/${event.id}`}><span class="archive-year">{event.year}</span><span class="archive-name">New Zealand Open</span><span class="archive-place">{event.location}</span><span class="archive-arrow">↗</span></a>)}</div>
+  </div></section>
 </BaseLayout>

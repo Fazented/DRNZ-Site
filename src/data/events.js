@@ -1,48 +1,63 @@
-// Sample events data for Drone Racing NZ
 export const events = [
   {
+    id: "nz-open-2027",
+    year: "2027",
+    title: "New Zealand Open",
+    label: "2027 NEW ZEALAND OPEN",
+    summary: "The national FPV drone racing championship returns, bringing pilots from across Aotearoa together in Auckland.",
+    dateLabel: "12–14 February 2027",
+    location: "Mach1FPV, Kumeū, Auckland",
+    status: "upcoming",
+    image: "/uploads/hero-bg.webp",
+    registrationLink: "https://www.facebook.com/DRNZOpen",
+    details: ["Three days of racing in Kumeū, Auckland.", "Hosted at Mach1FPV, with KiwiQuads returning as title sponsor."],
+    sponsors: [{ name: "KiwiQuads", url: "https://kiwiquads.co.nz/" }],
+    gallery: [],
+  },
+  {
+    id: "nz-open-2026",
+    year: "2026",
+    title: "New Zealand Open",
+    label: "2026 NEW ZEALAND OPEN",
+    summary: "The 2026 New Zealand Open brought the country's FPV racing community together in Lincoln, Canterbury.",
+    dateLabel: "2026 · Lincoln, Canterbury",
+    location: "Lincoln, Canterbury",
+    status: "past",
+    image: "/uploads/events-header-bg.webp",
+    details: [],
+    sponsors: [],
+    gallery: [],
+  },
+  {
+    id: "nz-open-2025",
+    year: "2025",
+    title: "New Zealand Open",
+    label: "2025 NEW ZEALAND OPEN",
+    summary: "The 2025 New Zealand Open returned to Canterbury for a weekend of national FPV drone racing.",
+    dateLabel: "2025 · Lincoln, Canterbury",
+    location: "Lincoln, Canterbury",
+    status: "past",
+    image: "/uploads/events-header-bg.webp",
+    details: [],
+    sponsors: [],
+    gallery: [],
+  },
+  {
     id: "nz-open-2024",
-    title: "NZ Open Championship 2024",
-    summary: "The premier drone racing championship in New Zealand. Join us for the most prestigious racing event of the year with multiple divisions and exciting competition.",
-    date: "2025-12-15",
-    // time: "9:00 AM - 6:00 PM",
-    location: "10 Alloway Street",
+    year: "2024",
+    title: "New Zealand Open",
+    label: "2024 NEW ZEALAND OPEN",
+    summary: "Pilots travelled to Rotorua for the 2024 Quad Junkie New Zealand Open.",
+    dateLabel: "2024 · Rotorua",
+    location: "Rotorua",
+    status: "past",
     image: "/uploads/events-header-bg.webp",
-    registrationRequired: true,
-    registrationLink: "#",
-    // tags: ["championship", "premier", "competition"]
+    details: [],
+    sponsors: [],
+    gallery: [],
   },
-  {
-    id: "twilight-racing",
-    title: "Twilight Racing",
-    summary: "Weekly twilight racing sessions every Wednesday from 5pm. Perfect for pilots who want to race after work in a relaxed, competitive environment.",
-    date: "2025-02-14",
-    time: "5:00 PM - 8:00 PM",
-    location: "10 Alloway Street",
-    image: "/uploads/events-header-bg.webp",
-    registrationRequired: false,
-    // tags: ["weekly", "twilight", "racing"]
-  },
-  {
-    id: "winter-weekends",
-    title: "Winter Weekends",
-    summary: "Join us every second Saturday from 10am for our Winter Weekend racing sessions. Great for building skills and staying active during the cooler months.",
-    date: "2025-02-17",
-    time: "10:00 AM - 2:00 PM",
-    location: "10 Alloway Street",
-    image: "/uploads/events-header-bg.webp",
-    registrationRequired: false,
-    // tags: ["winter", "weekends", "bi-weekly"]
-  }
 ];
 
-export function getUpcomingEvents(limit = 3) {
-  // Return all events sorted by date, regardless of current date
-  return events
-    .sort((a, b) => new Date(a.date) - new Date(b.date))
-    .slice(0, limit);
-}
-
-export function getEventBySlug(slug) {
-  return events.find(event => event.id === slug);
-}
+export const featuredEvent = events[0];
+export const pastEvents = events.filter((event) => event.status === "past");
+export const getEventBySlug = (slug) => events.find((event) => event.id === slug);
