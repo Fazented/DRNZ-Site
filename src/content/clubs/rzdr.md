@@ -1,6 +1,7 @@
 ---
 name: Red Zone Drone Racing
 short: RZDR
+url: /clubs/rzdr/
 region: Christchurch · Canterbury
 shortDescription: Christchurch pilots, local racing and the New Zealand Open.
 logo: /uploads/clubs/rzdr-logo.png

@@ -1,10 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { events } from "../../data/events.js";
 
-export function getStaticPaths() {
-  return events.map((event) => ({ params: { slug: event.id }, props: { event } }));
-}
 const { event } = Astro.props;
 const isUpcoming = event.status === "upcoming";
 ---
@@ -13,12 +9,12 @@ const isUpcoming = event.status === "upcoming";
   <section class="event-detail-hero" style={`--event-image: url('${event.image}')`}><div class="container event-detail-content"><a class="back-link" href="/events">← ALL EVENTS</a><h1>New Zealand<br /><span>Open.</span></h1><p>{event.dateLabel} <span class="hero-divider">/</span> {event.location}</p></div></section>
   <section class="section section-light detail-section"><div class="container detail-grid">
     <article class="event-story"><p class="eyebrow eyebrow-dark">{isUpcoming ? "THE NEXT NATIONAL GRID" : "FROM THE ARCHIVE / " + event.year}</p><h2>{event.title}<br />{event.year}</h2><p class="story-lead">{event.summary}</p>
-      {event.details?.length > 0 && <div class="detail-notes">{event.details.map((detail) => <p>{detail}</p>)}</div>}
+      {event.actionLinks?.length > 0 && <div class="event-action-links">{event.actionLinks.map((link) => <a class="button event-action-button" style={link.color ? `--action-button-color: ${link.color}` : undefined} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <span>↗</span></a>)}</div>}
+      <div class="detail-notes event-markdown"><slot /></div>
       {event.gallery?.length > 0 && <section class="event-gallery"><h3>Race gallery</h3><div class="gallery-grid">{event.gallery.map((photo) => <figure><img src={photo.src} alt={photo.alt} /><figcaption>{photo.caption}</figcaption></figure>)}</div></section>}
     </article>
-    <aside class="event-facts"><p class="eyebrow">EVENT DETAILS</p><dl><div><dt>WHEN</dt><dd>{event.dateLabel}</dd></div><div><dt>WHERE</dt><dd>{event.location}</dd></div><div><dt>EVENT</dt><dd>New Zealand Open</dd></div></dl>
+    <aside class="event-facts"><p class="eyebrow">EVENT DETAILS</p><dl><div><dt>WHEN</dt><dd>{event.dateLabel}</dd></div><div><dt>WHERE</dt><dd>{event.location}</dd></div><div><dt>EVENT</dt><dd>{event.title}</dd></div></dl>
       {event.sponsors?.length > 0 && <div class="sponsor-box"><p class="eyebrow">WITH THANKS TO</p><div class="sponsor-list">{event.sponsors.map((sponsor) => <a href={sponsor.url} target="_blank" rel="noopener noreferrer">{sponsor.name} <span>↗</span></a>)}</div></div>}
-      {isUpcoming && <a class="button button-red detail-register" href={event.registrationLink} target="_blank" rel="noopener noreferrer">Event updates <span>↗</span></a>}
     </aside>
   </div></section>
 </BaseLayout>

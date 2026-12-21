@@ -1,11 +1,9 @@
 ---
-const navItems = [
-  { text: "Home", href: "/" },
-  { text: "Clubs", href: "/clubs" },
-];
+import { frontmatter as featuredEvent } from "../../content/events/nz-open-2027.md";
+import { frontmatter as siteLinks } from "../../content/pages/site-links.md";
 const currentPath = Astro.url.pathname;
 ---
 <nav class="site-nav" aria-label="Main navigation">
-  <div class="desktop-nav">{navItems.map((item) => { const active = item.href === "/" ? currentPath === "/" : currentPath.startsWith(item.href); return <a href={item.href} class:list={["nav-link", { active }]} aria-current={active ? "page" : undefined}>{item.text}</a>; })}<a class="nav-event-link" href="/events">2027 OPEN <span>↗</span></a></div>
-  <details class="mobile-nav"><summary aria-label="Open navigation"><span></span><span></span></summary><div class="mobile-nav-panel">{navItems.map((item) => <a href={item.href}>{item.text}</a>)}<a href="/events">2027 Open ↗</a></div></details>
+  <div class="desktop-nav">{siteLinks.navigation.map((item) => { const active = item.url === "/" ? currentPath === "/" : currentPath.startsWith(item.url); return <a href={item.url} class:list={["nav-link", { active }]} aria-current={active ? "page" : undefined}>{item.label}</a>; })}<a class="nav-event-link" href="/events">{featuredEvent.year} OPEN <span>↗</span></a></div>
+  <details class="mobile-nav"><summary aria-label="Open navigation"><span></span><span></span></summary><div class="mobile-nav-panel">{siteLinks.navigation.map((item) => <a href={item.url}>{item.label}</a>)}<a href="/events">{featuredEvent.year} Open ↗</a></div></details>
 </nav>

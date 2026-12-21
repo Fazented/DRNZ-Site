@@ -1,6 +1,7 @@
 ---
 name: Drone Racing Wellington
 short: DRW
+url: /clubs/drw/
 region: Wellington
 shortDescription: Wellington FPV pilots, race rounds and a local racing community.
 logo: /uploads/clubs/drw-logo.png

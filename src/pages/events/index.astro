@@ -1,19 +1,27 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { featuredEvent, pastEvents } from "../../data/events.js";
+import { frontmatter as eventsPage } from "../../content/pages/events.md";
+import { frontmatter as event2027 } from "../../content/events/nz-open-2027.md";
+import { frontmatter as event2026 } from "../../content/events/nz-open-2026.md";
+import { frontmatter as event2025 } from "../../content/events/nz-open-2025.md";
+import { frontmatter as event2024 } from "../../content/events/nz-open-2024.md";
+
+const events = [event2027, event2026, event2025, event2024];
+const featuredEvent = events.find((event) => event.status === "upcoming")!;
+const pastEvents = events.filter((event) => event.status === "past");
 ---
 
-<BaseLayout title="Events & New Zealand Open | Drone Racing New Zealand" description="Follow the 2027 New Zealand Open and explore the archive of past national FPV racing events.">
-  <section class="page-hero page-hero-events"><div class="container page-hero-content"><h1>New Zealand<br /><span>Open.</span></h1><p>One national event. A growing archive of the races that got us here.</p></div></section>
+<BaseLayout title="Events & New Zealand Open | Drone Racing New Zealand" description={eventsPage.description}>
+  <section class="page-hero page-hero-events" style={`--page-hero-image: url('${eventsPage.heroImage}')`}><div class="container page-hero-content"><h1>{eventsPage.heroTitle}<br /><span>{eventsPage.heroTitleAccent}</span></h1><p>{eventsPage.heroIntroduction}</p></div></section>
   <section class="section section-light event-page-feature"><div class="container">
-    <div class="section-heading"><div><p class="eyebrow eyebrow-dark">UP NEXT / {featuredEvent.year}</p><h2>The start line<br class="mobile-break" /> is in Auckland.</h2></div><p class="heading-copy">Join pilots from across Aotearoa for three days of racing at Mach1FPV.</p></div>
+    <div class="section-heading"><div><p class="eyebrow eyebrow-dark">UP NEXT / {featuredEvent.year}</p><h2>{eventsPage.featureHeading}</h2></div><p class="heading-copy">{eventsPage.featureDescription}</p></div>
     <a class="event-feature" href={`/events/${featuredEvent.id}`}>
-      <div class="event-photo"><img src={featuredEvent.image} alt="FPV race drones lined up at a New Zealand race" /><span class="photo-tag">12—14 FEBRUARY 2027</span></div>
-      <div class="event-feature-copy"><div class="event-kicker">KŪMEŪ · AUCKLAND <span>↗</span></div><h3>2027<br />New Zealand<br />Open</h3><div class="event-meta"><span>MACH1FPV</span><span>TITLE SPONSOR · KIWIQUADS</span></div><div class="event-link">Event details <span>→</span></div></div>
+      <div class="event-photo"><img src={featuredEvent.image} alt={`${featuredEvent.year} New Zealand Open`} /><span class="photo-tag">{featuredEvent.dateLabel.toUpperCase()}</span></div>
+      <div class="event-feature-copy"><div class="event-kicker">{featuredEvent.location.toUpperCase()} <span>↗</span></div><h3>{featuredEvent.year}<br />{featuredEvent.title}</h3><div class="event-meta"><span>{featuredEvent.location.toUpperCase()}</span><span>{featuredEvent.sponsors?.[0] ? `TITLE SPONSOR · ${featuredEvent.sponsors[0].name.toUpperCase()}` : ""}</span></div><div class="event-link">{eventsPage.eventDetailLinkText} <span>→</span></div></div>
     </a>
   </div></section>
   <section class="archive-section"><div class="container">
-    <div class="archive-heading"><div><p class="eyebrow">THE ARCHIVE</p><h2>Past Opens</h2></div><p></p></div>
-    <div class="archive-list">{pastEvents.map((event) => <a class="archive-row" href={`/events/${event.id}`}><span class="archive-year">{event.year}</span><span class="archive-name">New Zealand Open</span><span class="archive-place">{event.location}</span><span class="archive-arrow">↗</span></a>)}</div>
+    <div class="archive-heading"><div><p class="eyebrow">{eventsPage.archiveEyebrow}</p><h2>{eventsPage.archiveHeading}</h2></div><p></p></div>
+    <div class="archive-list">{pastEvents.map((event) => <a class="archive-row" href={`/events/${event.id}`}><span class="archive-year">{event.year}</span><span class="archive-name">{event.title}</span><span class="archive-place">{event.location}</span><span class="archive-arrow">↗</span></a>)}</div>
   </div></section>
 </BaseLayout>

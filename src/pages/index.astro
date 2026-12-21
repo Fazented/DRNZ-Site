@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { featuredEvent } from "../data/events.js";
+import { frontmatter as featuredEvent } from "../content/events/nz-open-2027.md";
+import { frontmatter as home } from "../content/pages/home.md";
 import { frontmatter as rzdr } from "../content/clubs/rzdr.md";
 import { frontmatter as drw } from "../content/clubs/drw.md";
 import { frontmatter as mach1 } from "../content/clubs/mach1.md";
@@ -9,40 +10,40 @@ const clubs = [rzdr, drw, mach1];
 
 <BaseLayout
   title="Drone Racing New Zealand | FPV Racing Across Aotearoa"
-  description="Your home for FPV drone racing in New Zealand. Find local clubs and follow the New Zealand Open."
+  description={home.description}
 >
-  <section class="home-hero">
+  <section class="home-hero" style={`--home-hero-image: url('${home.heroImage}')`}>
     <div class="hero-image" aria-hidden="true"></div>
     <div class="hero-content container">
       
-      <h1>DRONE RACING<br /><span>NEW ZEALAND</span></h1>
-      <p class="hero-intro">A national home for New Zealand drone racing. Find your local club, follow the races and meet us at the NZ Open.</p>
+      <h1>{home.heroTitle}<br /><span>{home.heroTitleAccent}</span></h1>
+      <p class="hero-intro">{home.heroIntroduction}</p>
       <div class="hero-actions">
-        <a class="button button-red" href="/events">Explore the 2027 Open <span aria-hidden="true">↗</span></a>
-        <a class="button button-quiet" href="/clubs">Find a club <span aria-hidden="true">→</span></a>
+        <a class="button button-red" href={home.eventButtonUrl}>{home.eventButtonText} <span aria-hidden="true">↗</span></a>
+        <a class="button button-quiet" href={home.clubsButtonUrl}>{home.clubsButtonText} <span aria-hidden="true">→</span></a>
       </div>
-      <div class="hero-caption"><span>FPV DRONE RACING</span><span>NEW ZEALAND COMMUNITY</span></div>
+      <div class="hero-caption"><span>{home.heroCaptionLeft}</span><span>{home.heroCaptionRight}</span></div>
     </div>
     <div class="hero-index" aria-hidden="true">DRNZ / 001</div>
   </section>
 
   <section class="ticker" aria-label="Drone racing across New Zealand">
-    <div class="container ticker-inner"><span>CHRISTCHURCH</span><i></i><span>WELLINGTON</span><i></i><span>AUCKLAND</span><i></i></div>
+    <div class="container ticker-inner">{home.tickerPlaces.map((place, index) => <Fragment><span>{place.toUpperCase()}</span>{index < home.tickerPlaces.length - 1 && <i></i>}</Fragment>)}</div>
   </section>
 
   <section class="section section-light">
     <div class="container">
       <div class="section-heading">
-        <div><p class="eyebrow eyebrow-dark">THE NATIONAL MEET-UP</p><h2>The 2027<br class="mobile-break" /> New Zealand Open</h2></div>
-        <p class="heading-copy">Three days. One national competition. See you on the start line in Auckland!</p>
+        <div><p class="eyebrow eyebrow-dark">{home.eventSectionEyebrow}</p><h2>{home.eventSectionHeading} {featuredEvent.year}<br class="mobile-break" /> {featuredEvent.title}</h2></div>
+        <p class="heading-copy">{home.eventSectionDescription}</p>
       </div>
       <a class="event-feature" href={`/events/${featuredEvent.id}`}>
-        <div class="event-photo"><img src={featuredEvent.image} alt="FPV race drones lined up at a New Zealand race" /><span class="photo-tag">UP NEXT / 2027</span></div>
+        <div class="event-photo"><img src={featuredEvent.image} alt={`${featuredEvent.year} ${featuredEvent.title}`} /><span class="photo-tag">{home.eventCardLabel} / {featuredEvent.year}</span></div>
         <div class="event-feature-copy">
-          <div class="event-kicker">NATIONAL CHAMPIONSHIP <span>↗</span></div>
-          <h3>New Zealand<br />Open</h3>
-          <div class="event-meta"><span>12—14 FEBRUARY 2027</span><span>MACH1FPV · KŪMEŪ, AUCKLAND</span></div>
-          <div class="event-link">Event details <span>→</span></div>
+          <div class="event-kicker">{home.eventCardKicker} <span>↗</span></div>
+          <h3>{home.eventCardTitleFirstLine}<br />{home.eventCardTitleSecondLine}</h3>
+          <div class="event-meta"><span>{featuredEvent.dateLabel.toUpperCase()}</span><span>{featuredEvent.location.toUpperCase()}</span></div>
+          <div class="event-link">{home.eventCardLinkText} <span>→</span></div>
         </div>
       </a>
     </div>
@@ -51,11 +52,11 @@ const clubs = [rzdr, drw, mach1];
   <section class="section section-dark clubs-preview">
     <div class="container">
       <div class="section-heading section-heading-light">
-        <div><p class="eyebrow">YOUR LOCAL START LINE</p><h2>FIND YOUR LOCAL CLUB</h2></div>
-        <a class="text-link" href="/clubs">Meet the clubs <span>↗</span></a>
+        <div><p class="eyebrow">{home.clubsSectionEyebrow}</p><h2>{home.clubsSectionHeading}</h2></div>
+        <a class="text-link" href={home.clubsSectionUrl}>{home.clubsLinkText} <span>↗</span></a>
       </div>
       <div class="club-strip">
-        {clubs.map((club) => <a class="club-strip-card" href={`/clubs/${club.short.toLowerCase()}/`}><span class="club-number">{club.region}</span><strong>{club.short}</strong><span>{club.name} <b>↗</b></span><small>{club.shortDescription}</small></a>)}
+        {clubs.map((club) => <a class="club-strip-card" href={club.url}><span class="club-number">{club.region}</span><strong>{club.short}</strong><span>{club.name} <b>↗</b></span><small>{club.shortDescription}</small></a>)}
       </div>
     </div>
   </section>
