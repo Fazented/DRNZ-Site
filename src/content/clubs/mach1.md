@@ -1,7 +1,7 @@
 ---
 name: Mach1 FPV Club
 short: MACH1
-region: Kumeū · Auckland
+region: Auckland
 shortDescription: Auckland FPV club and home of the 2027 New Zealand Open.
 logo: /uploads/clubs/mach1-logo.png
 membersPhoto: /uploads/clubs/mach1-members.jpg
