@@ -1,8 +1,15 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { loadNzOpenResults, pilotSlugForName } from "../../data/nzOpenResults";
 
 const { event } = Astro.props;
 const isUpcoming = event.status === "upcoming";
+const results = loadNzOpenResults().filter((result) => result.year === event.year);
+
+function placeLabel(position: number, tied: boolean) {
+  if (tied) return `Tied ${position}${position === 11 || position === 12 || position === 13 ? "th" : position % 10 === 1 ? "st" : position % 10 === 2 ? "nd" : position % 10 === 3 ? "rd" : "th"}`;
+  return `${position}${position === 11 || position === 12 || position === 13 ? "th" : position % 10 === 1 ? "st" : position % 10 === 2 ? "nd" : position % 10 === 3 ? "rd" : "th"}`;
+}
 ---
 
 <BaseLayout title={`${event.year} New Zealand Open | Drone Racing New Zealand`} description={event.summary} image={{ url: event.image, alt: `${event.year} New Zealand Open` }} type="article">
@@ -11,6 +18,7 @@ const isUpcoming = event.status === "upcoming";
     <article class="event-story"><p class="eyebrow eyebrow-dark">{isUpcoming ? "THE NEXT NATIONAL GRID" : "FROM THE ARCHIVE / " + event.year}</p><h2>{event.title}<br />{event.year}</h2><p class="story-lead">{event.summary}</p>
       {event.actionLinks?.length > 0 && <div class="event-action-links">{event.actionLinks.map((link) => <a class="button event-action-button" style={link.color ? `--action-button-color: ${link.color}` : undefined} href={link.url} target="_blank" rel="noopener noreferrer">{link.label} <span>↗</span></a>)}</div>}
       <div class="detail-notes event-markdown"><slot /></div>
+      {results.length > 0 && <section class="event-results"><h3>Results</h3><ol>{results.map((result) => <li><span class="result-place">{placeLabel(result.position, result.tied)}</span><a class="result-pilot" href={`/pilot/${pilotSlugForName(result.name)}`}>{result.name}</a></li>)}</ol></section>}
       {event.gallery?.length > 0 && <section class="event-gallery"><h3>Race gallery</h3><div class="gallery-grid">{event.gallery.map((photo) => <figure><img src={photo.src} alt={photo.alt} /><figcaption>{photo.caption}</figcaption></figure>)}</div></section>}
     </article>
     <aside class="event-facts"><p class="eyebrow">EVENT DETAILS</p><dl><div><dt>WHEN</dt><dd>{event.dateLabel}</dd></div><div><dt>WHERE</dt><dd>{event.location}</dd></div><div><dt>EVENT</dt><dd>{event.title}</dd></div></dl>

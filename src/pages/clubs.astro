@@ -8,5 +8,21 @@ const clubs = [rzdr, drw, mach1];
 ---
 <BaseLayout title="Find a Drone Racing Club | Drone Racing New Zealand" description={clubsPage.description}>
   <section class="page-hero page-hero-clubs" style={`--page-hero-image: url('${clubsPage.heroImage}')`}><div class="container page-hero-content"><h1>{clubsPage.heroTitle}<br /><span>{clubsPage.heroTitleAccent}</span></h1><p>{clubsPage.heroIntroduction}</p></div></section>
-  <section class="section section-light directory-section"><div class="container"><div class="club-directory">{clubs.map((club) => <article class="club-card"><div class="club-card-top"><span>{club.short}</span><span>{club.region}</span></div><h3>{club.name}</h3><p>{club.shortDescription}</p><a href={club.url}>{clubsPage.clubPageLinkText} <span>↗</span></a></article>)}</div></div></section>
+  <section class="section section-light directory-section">
+    <div class="container">
+      <div class="club-directory">
+        {clubs.map((club) => (
+          <article class="club-card">
+            <div class="club-card-top"><span>{club.short}</span><span>{club.region}</span></div>
+            <span class:list={["club-logo-wrap", "club-card-logo", { "club-logo-mach1": club.short === "MACH1" }]}>
+              <img src={club.logo} alt="" />
+            </span>
+            <h3>{club.name}</h3>
+            <p>{club.shortDescription}</p>
+            <a href={club.url}>{clubsPage.clubPageLinkText} <span>↗</span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 </BaseLayout>

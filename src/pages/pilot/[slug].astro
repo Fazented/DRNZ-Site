@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { loadPilotSummaries } from "../../data/nzOpenResults";
+
+export function getStaticPaths() {
+  return loadPilotSummaries().map((pilot) => ({
+    params: { slug: pilot.slug },
+    props: { pilot },
+  }));
+}
+
+const { pilot } = Astro.props;
+const bestPlace = [...pilot.appearances].sort((first, second) => first.position - second.position)[0];
+---
+
+<BaseLayout title={`${pilot.name} | Pilot Results | Drone Racing New Zealand`} description={`${pilot.name} has ${pilot.appearances.length} New Zealand Open appearance${pilot.appearances.length === 1 ? "" : "s"}.`}>
+  <section class="page-hero pilot-detail-hero"><div class="container page-hero-content"><a class="back-link" href="/events">← ALL EVENTS</a><p class="eyebrow">PILOT ARCHIVE</p><h1>{pilot.name}</h1></div></section>
+  <section class="section section-light pilot-profile"><div class="container pilot-summary">
+    <div class="pilot-summary-card"><span>OPEN APPEARANCES</span><strong>{pilot.appearances.length}</strong></div>
+    <div class="pilot-summary-card"><span>BEST PLACING</span><strong>{bestPlace.position}{bestPlace.position === 11 || bestPlace.position === 12 || bestPlace.position === 13 ? "th" : bestPlace.position % 10 === 1 ? "st" : bestPlace.position % 10 === 2 ? "nd" : bestPlace.position % 10 === 3 ? "rd" : "th"}</strong></div>
+  </div></section>
+  <section class="archive-section pilot-history"><div class="container">
+    <div class="archive-heading"><div><p class="eyebrow">RACE HISTORY</p><h2>New Zealand Open</h2></div></div>
+    <div class="archive-list">{pilot.appearances.map((appearance) => <a class="archive-row" href={`/events/nz-open-${appearance.year}`}><span class="archive-year">{appearance.year}</span><span class="archive-name">New Zealand Open</span><span class="archive-place">{appearance.tied ? "TIED " : ""}{appearance.position}{appearance.position === 11 || appearance.position === 12 || appearance.position === 13 ? "TH" : appearance.position % 10 === 1 ? "ST" : appearance.position % 10 === 2 ? "ND" : appearance.position % 10 === 3 ? "RD" : "TH"}</span><span class="archive-arrow">↗</span></a>)}</div>
+  </div></section>
+</BaseLayout>

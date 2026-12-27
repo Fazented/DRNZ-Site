@@ -17,6 +17,7 @@ Most everyday updates use a Markdown file (`.md`), not a code file. To edit one 
 | A club's name, description, links or images | The matching file in [`src/content/clubs/`](src/content/clubs/) |
 | Events page heading and introduction | [`src/content/pages/events.md`](src/content/pages/events.md) |
 | An event's text, dates, links, sponsors or images | The matching file in [`src/content/events/`](src/content/events/) |
+| New Zealand Open placing data | [`src/data/nz-open-results.csv`](src/data/nz-open-results.csv) |
 | Main menu links and footer text/links | [`src/content/pages/site-links.md`](src/content/pages/site-links.md) |
 
 ### Editing a content file
@@ -24,6 +25,20 @@ Most everyday updates use a Markdown file (`.md`), not a code file. To edit one 
 In the page settings files (`home.md`, `clubs.md`, `events.md` and `site-links.md`), change the text after a colon. Leave the setting names and the `---` lines in place. In a club or event file, the text below the second `---` is the longer description; it can use plain text, `##` headings, `-` bullet points and `[link text](https://example.com)` links. For links in a list, copy an existing entry and change its label and address. Avoid renaming files or changing an event's `id`; those names connect the content to its page.
 
 These updates can all be made in GitHub's web editor. Its **Preview** tab previews Markdown, not the finished website.
+
+### Updating New Zealand Open results
+
+Add race placings to [`src/data/nz-open-results.csv`](src/data/nz-open-results.csv). Use one row per pilot:
+
+```csv
+year,position,name,tied
+2027,1,Example Pilot,
+2027,2,Another Pilot,
+2027,15,First Tied Pilot,true
+2027,15,Second Tied Pilot,true
+```
+
+Set the matching event file's `status` to `past` in [`src/content/events/`](src/content/events/) when the event has finished. The event page will read the matching `year` rows automatically, and each pilot name will link to an automatically generated `/pilot/{pilot-name}` page showing all appearances and placings.
 
 To replace an image, open [`public/uploads/`](public/uploads/) (club photos and logos go in [`public/uploads/clubs/`](public/uploads/clubs/)), choose **Add file → Upload files** in GitHub, and commit the upload. Then change the matching image path in the content file. Image paths start with `/uploads/`, for example `/uploads/clubs/rzdr-logo.png`.
 
