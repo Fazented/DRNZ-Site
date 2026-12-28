@@ -127,7 +127,7 @@ const rankedPilots = overallRankedPilots.map((pilot, index) => ({
         <tbody>
           {rankedPilots.map(({ pilot, overallRank, nzRank }) => <tr data-is-nz={pilot.isNZ ? "true" : "false"} data-overall-rank={overallRank} data-nz-rank={nzRank ?? ""}>
             <td class="pilot-ranking-rank"><span class="ranking-all-only">{overallRank}</span><span class="ranking-nz-only">{nzRank ?? "-"}</span></td>
-            <td><div class="pilot-ranking-pilot"><a href={`/pilot/${pilot.slug}?from=pilots`}>{pilot.name}</a>{pilot.isNZ && <span class="pilot-nz-tag">NZ</span>}</div></td>
+            <td><div class="pilot-ranking-pilot"><a href={`/pilot/${pilot.slug}`}>{pilot.name}</a>{pilot.isNZ && <span class="pilot-nz-tag">NZ</span>}</div></td>
             <td>{pilot.stats.appearances}</td>
             <td><span class="ranking-all-only">{formatAveragePlacing(pilot.stats.averageFinish)}</span>{pilot.isNZ && <span class="ranking-nz-only">{formatAveragePlacing(pilot.stats.averageNzPlace)}</span>}</td>
             <td><span class="ranking-all-only">{ordinalPlace(pilot.stats.bestPlace)}</span>{pilot.isNZ && <span class="ranking-nz-only">{ordinalPlace(pilot.stats.bestNzPlace)}</span>}</td>

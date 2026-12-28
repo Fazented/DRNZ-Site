@@ -56,10 +56,20 @@ const nzStats = [
   { label: "AVERAGE NZ RANK", value: Number(pilot.stats.averageNzPlace.toFixed(1)) },
 ];
 const appearanceYearsLabel = appearanceYearRanges.join(", ");
+const appearanceLabel = pilot.stats.appearances === 1 ? "NZO Appearance" : "NZO Appearances";
 ---
 
 <BaseLayout title={`${pilot.name} | Pilot Results | Drone Racing New Zealand`} description={`${pilot.name} has ${pilot.stats.appearances} New Zealand Open appearance${pilot.stats.appearances === 1 ? "" : "s"}, with a best finish of ${ordinalPlace(pilot.stats.bestPlace)}.`}>
-  <section class="page-hero pilot-detail-hero"><div class="container page-hero-content"><a class="back-link" href="/events" data-pilot-back-link>← ALL EVENTS</a><p class="eyebrow">PILOT ARCHIVE {pilot.isNZ && " / NZ PILOT"}</p><h1>{pilot.name}</h1><p class="pilot-hero-summary">{pilot.stats.appearances} NZO Appearances <span>/</span> {appearanceYearsLabel}</p></div></section>
+  <section class="page-hero pilot-detail-hero"><div class="container page-hero-content">
+    <div class="pilot-detail-topline">
+      <a class="back-link" href="/pilots/" data-pilot-back-link>← PILOT RANKINGS</a>
+      <div class="pilot-share-control">
+        <button class="pilot-share-button" type="button" data-share-profile>SHARE PROFILE <span aria-hidden="true">↗</span></button>
+        <span class="pilot-share-status" role="status" aria-live="polite" data-share-status></span>
+      </div>
+    </div>
+    <p class="eyebrow">PILOT ARCHIVE {pilot.isNZ && " / NZ PILOT"}</p><h1>{pilot.name}</h1><p class="pilot-hero-summary">{pilot.stats.appearances} {appearanceLabel} <span>/</span> {appearanceYearsLabel}</p>
+  </div></section>
   <section class="section section-light pilot-profile"><div class="container">
     <div class="pilot-profile-heading"><div><p class="eyebrow eyebrow-dark">CAREER STATS</p><h2>Race record.</h2></div><p class="pilot-record-note">Calculated from recorded New Zealand Open results.</p></div>
     <div class="pilot-stat-group"><p class="eyebrow eyebrow-dark pilot-stat-group-label">OVERALL NZ OPEN RESULTS</p><div class="pilot-summary">{overallStats.map((stat) => <div class="pilot-summary-card"><span>{stat.label}</span><strong>{stat.value}</strong></div>)}</div></div>
@@ -81,15 +91,9 @@ const appearanceYearsLabel = appearanceYearRanges.join(", ");
 <script>
   const backLink = document.querySelector<HTMLAnchorElement>("[data-pilot-back-link]");
   const returnFrom = new URLSearchParams(window.location.search).get("from");
-  let returnPath: string | undefined;
+  let returnPath = "/pilots/";
 
-  if (returnFrom === "pilots") {
-    returnPath = "/pilots/";
-    if (backLink) {
-      backLink.href = returnPath;
-      backLink.textContent = "← PILOT RANKINGS";
-    }
-  } else if (returnFrom && /^\d{4}$/.test(returnFrom)) {
+  if (returnFrom && /^\d{4}$/.test(returnFrom)) {
     returnPath = `/events/nz-open-${returnFrom}/`;
     if (backLink) {
       backLink.href = `${returnPath}#results`;
@@ -97,7 +101,7 @@ const appearanceYearsLabel = appearanceYearRanges.join(", ");
     }
   }
 
-  if (backLink && returnPath && document.referrer) {
+  if (backLink && document.referrer) {
     const referrer = new URL(document.referrer);
     const referrerPath = referrer.pathname.replace(/\/?$/, "/");
     if (referrer.origin === window.location.origin && referrerPath === returnPath) {
@@ -106,5 +110,24 @@ const appearanceYearsLabel = appearanceYearRanges.join(", ");
         window.history.back();
       });
     }
+  }
+
+  const shareButton = document.querySelector<HTMLButtonElement>("[data-share-profile]");
+  const shareStatus = document.querySelector<HTMLElement>("[data-share-status]");
+  if (shareButton && shareStatus) {
+    shareButton.addEventListener("click", async () => {
+      const profileUrl = new URL(window.location.href);
+      profileUrl.pathname = `${profileUrl.pathname.replace(/\/+$/, "")}/`;
+      profileUrl.search = "";
+      profileUrl.hash = "";
+
+      try {
+        await navigator.clipboard.writeText(profileUrl.href);
+        shareStatus.textContent = "Profile link copied.";
+      } catch (error) {
+        console.error("Could not copy the pilot profile link.", error);
+        shareStatus.textContent = "Unable to copy. Copy the URL from your browser.";
+      }
+    });
   }
 </script>
