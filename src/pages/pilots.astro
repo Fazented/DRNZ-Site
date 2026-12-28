@@ -1,0 +1,214 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadPilotSummaries, type PilotSummary } from "../data/nzOpenResults";
+
+const pilots = loadPilotSummaries();
+const RECENCY_HALF_LIFE_YEARS = 2;
+const RECENCY_WEIGHT = 0.75;
+const BEST_PLACE_WEIGHT = 0.25;
+const INACTIVITY_PENALTY_PER_YEAR = 0.4;
+const LATEST_NZO_YEAR = Math.max(...pilots.flatMap((pilot) =>
+  pilot.appearances.map((appearance) => Number.parseInt(appearance.year, 10))
+));
+
+function recencyWeightedPlacing(pilot: PilotSummary, nzOnly = false) {
+  const results = pilot.appearances.flatMap((appearance) => {
+    const place = nzOnly ? appearance.nzPosition : appearance.position;
+    if (place === null) return [];
+
+    const year = Number.parseInt(appearance.year, 10);
+    if (!Number.isFinite(year)) {
+      throw new Error(`Invalid NZ Open year "${appearance.year}" for ${pilot.name}.`);
+    }
+    return [{ year, place }];
+  });
+  if (results.length === 0) {
+    throw new Error(`Cannot rank ${pilot.name} without ${nzOnly ? "NZ " : ""}Open placings.`);
+  }
+
+  const latestYear = Math.max(...results.map((result) => result.year));
+  const weightedResults = results.reduce(
+    (total, result) => {
+      const weight = Math.pow(0.5, (latestYear - result.year) / RECENCY_HALF_LIFE_YEARS);
+      return {
+        weightedPlace: total.weightedPlace + result.place * weight,
+        totalWeight: total.totalWeight + weight,
+      };
+    },
+    { weightedPlace: 0, totalWeight: 0 },
+  );
+  return {
+    average: weightedResults.weightedPlace / weightedResults.totalWeight,
+    latestYear,
+  };
+}
+
+function overallRankingScore(pilot: PilotSummary) {
+  const recentForm = recencyWeightedPlacing(pilot);
+  const inactivityYears = LATEST_NZO_YEAR - recentForm.latestYear;
+  return recentForm.average * RECENCY_WEIGHT +
+    pilot.stats.bestPlace * BEST_PLACE_WEIGHT +
+    inactivityYears * INACTIVITY_PENALTY_PER_YEAR;
+}
+
+function nzRankingScore(pilot: PilotSummary) {
+  const recentForm = recencyWeightedPlacing(pilot, true);
+  const inactivityYears = LATEST_NZO_YEAR - recentForm.latestYear;
+  return recentForm.average * RECENCY_WEIGHT +
+    pilot.stats.bestNzPlace * BEST_PLACE_WEIGHT +
+    inactivityYears * INACTIVITY_PENALTY_PER_YEAR;
+}
+
+function ordinalPlace(position: number) {
+  const suffix = position === 11 || position === 12 || position === 13
+    ? "th"
+    : position % 10 === 1
+      ? "st"
+      : position % 10 === 2
+        ? "nd"
+        : position % 10 === 3
+          ? "rd"
+          : "th";
+  return `${position}${suffix}`;
+}
+
+function formatAveragePlacing(average: number) {
+  const rounded = Number(average.toFixed(1));
+  return Number.isInteger(rounded) ? ordinalPlace(rounded) : rounded;
+}
+
+const overallRankedPilots = [...pilots].sort((first, second) =>
+  overallRankingScore(first) - overallRankingScore(second) ||
+  second.stats.appearances - first.stats.appearances ||
+  first.stats.bestPlace - second.stats.bestPlace ||
+  first.name.localeCompare(second.name)
+);
+const nzRankedPilots = pilots.filter((pilot) => pilot.isNZ).sort((first, second) =>
+  nzRankingScore(first) - nzRankingScore(second) ||
+  second.stats.appearances - first.stats.appearances ||
+  first.stats.bestNzPlace - second.stats.bestNzPlace ||
+  first.name.localeCompare(second.name)
+);
+const nzRanks = new Map(nzRankedPilots.map((pilot, index) => [pilot.key, index + 1]));
+const rankedPilots = overallRankedPilots.map((pilot, index) => ({
+  pilot,
+  overallRank: index + 1,
+  nzRank: nzRanks.get(pilot.key),
+}));
+---
+
+<BaseLayout title="Pilot Rankings | Drone Racing New Zealand" description="Browse pilot rankings based on recent New Zealand Open results and career best placings, with an NZ-only leaderboard.">
+  <section class="page-hero page-hero-pilots" style="--page-hero-image: url('/uploads/events.webp')"><div class="container page-hero-content"><p class="eyebrow">DRONE RACING NEW ZEALAND</p><h1>Pilot<br /><span>Rankings</span></h1><p>Every pilot's New Zealand Open result.</p></div></section>
+  <section class="section section-light pilot-rankings-section"><div class="container">
+    <div class="pilot-ranking-toolbar">
+      <div class="pilot-ranking-filters" role="group" aria-label="Filter pilot rankings">
+        <button class="pilot-filter-button is-active" type="button" data-pilot-filter-button="all" aria-pressed="true">All pilots</button>
+        <button class="pilot-filter-button" type="button" data-pilot-filter-button="nz" aria-pressed="false">NZ pilots</button>
+      </div>
+      <div class="pilot-ranking-meta">
+        <p class="pilot-ranking-count" id="pilot-ranking-count" aria-live="polite">{pilots.length} pilots</p>
+        <details class="pilot-ranking-scoring">
+          <summary>
+            <span>Scoring</span>
+            <span class="pilot-scoring-question" aria-hidden="true">?</span>
+          </summary>
+          <div class="pilot-ranking-scoring-popup">
+            <h2>How rankings are scored</h2>
+            <p>Recent finishes count more: a result two years older than a pilot's latest NZO has half the weight. Each year since the latest recorded NZO also adds 0.4 points to the score.</p>
+            <p>Score = 75% recency-weighted average placing + 25% best placing, plus the inactivity adjustment. Lower scores rank higher.</p>
+            <p>The average column is unweighted. NZ mode uses NZ-only placings and best finishes. Ties favour more appearances, then best finish, then name.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="pilot-ranking-table-wrap">
+      <table class="pilot-ranking-table" id="pilot-ranking-table" data-pilot-ranking data-filter="all">
+        <thead><tr><th scope="col">Rank</th><th scope="col">Pilot</th><th scope="col">NZO appearances</th><th scope="col"><span class="ranking-all-only">Average placing</span><span class="ranking-nz-only">Average NZ rank</span></th><th scope="col"><span class="ranking-all-only">Best finish</span><span class="ranking-nz-only">Best NZ placing</span></th><th scope="col" class="ranking-all-only">Wins</th><th scope="col" class="ranking-all-only">Podiums</th></tr></thead>
+        <tbody>
+          {rankedPilots.map(({ pilot, overallRank, nzRank }) => <tr data-is-nz={pilot.isNZ ? "true" : "false"} data-overall-rank={overallRank} data-nz-rank={nzRank ?? ""}>
+            <td class="pilot-ranking-rank"><span class="ranking-all-only">{overallRank}</span><span class="ranking-nz-only">{nzRank ?? "-"}</span></td>
+            <td><div class="pilot-ranking-pilot"><a href={`/pilot/${pilot.slug}?from=pilots`}>{pilot.name}</a>{pilot.isNZ && <span class="pilot-nz-tag">NZ</span>}</div></td>
+            <td>{pilot.stats.appearances}</td>
+            <td><span class="ranking-all-only">{formatAveragePlacing(pilot.stats.averageFinish)}</span>{pilot.isNZ && <span class="ranking-nz-only">{formatAveragePlacing(pilot.stats.averageNzPlace)}</span>}</td>
+            <td><span class="ranking-all-only">{ordinalPlace(pilot.stats.bestPlace)}</span>{pilot.isNZ && <span class="ranking-nz-only">{ordinalPlace(pilot.stats.bestNzPlace)}</span>}</td>
+            <td class="ranking-all-only">{pilot.stats.wins || "—"}</td>
+            <td class="ranking-all-only">{pilot.stats.podiums || "—"}</td>
+          </tr>)}
+        </tbody>
+      </table>
+    </div>
+  </div></section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-pilot-filter-button]");
+  const table = document.querySelector<HTMLTableElement>("[data-pilot-ranking]");
+  const body = table?.tBodies[0];
+  const count = document.querySelector<HTMLElement>("#pilot-ranking-count");
+  const tableWrap = table?.closest<HTMLElement>(".pilot-ranking-table-wrap");
+
+  if (table && body && count && tableWrap && table.tHead) {
+    const rows = Array.from(body.rows);
+    const stickyHeader = document.createElement("div");
+    const stickyTable = document.createElement("table");
+    stickyHeader.className = "pilot-ranking-sticky-header";
+    stickyHeader.setAttribute("aria-hidden", "true");
+    stickyTable.className = table.className;
+    stickyTable.dataset.filter = table.dataset.filter ?? "all";
+    stickyTable.append(table.tHead.cloneNode(true));
+    stickyHeader.append(stickyTable);
+    document.body.append(stickyHeader);
+
+    const updateStickyHeader = () => {
+      const tableBounds = table.getBoundingClientRect();
+      const headerHeight = table.tHead?.getBoundingClientRect().height ?? 0;
+      const shouldShow = tableBounds.top < 0 && tableBounds.bottom > headerHeight;
+      stickyHeader.classList.toggle("is-visible", shouldShow);
+      if (!shouldShow) return;
+
+      const wrapBounds = tableWrap.getBoundingClientRect();
+      stickyHeader.style.left = `${wrapBounds.left}px`;
+      stickyHeader.style.width = `${tableWrap.clientWidth}px`;
+      stickyTable.style.width = `${table.offsetWidth}px`;
+      stickyTable.style.transform = `translateX(-${tableWrap.scrollLeft}px)`;
+      stickyTable.dataset.filter = table.dataset.filter ?? "all";
+
+      const headerRow = table.tHead?.rows[0];
+      const stickyHeaderRow = stickyTable.tHead?.rows[0];
+      if (!headerRow || !stickyHeaderRow) return;
+      for (const [index, cell] of Array.from(headerRow.cells).entries()) {
+        const stickyCell = stickyHeaderRow.cells[index];
+        if (stickyCell) stickyCell.style.width = `${cell.getBoundingClientRect().width}px`;
+      }
+    };
+
+    window.addEventListener("scroll", updateStickyHeader, { passive: true });
+    window.addEventListener("resize", updateStickyHeader);
+    tableWrap.addEventListener("scroll", updateStickyHeader, { passive: true });
+    updateStickyHeader();
+
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.pilotFilterButton;
+        if (filter !== "all" && filter !== "nz") return;
+
+        table.dataset.filter = filter;
+        const visibleRows = rows.filter((row) => filter === "all" || row.dataset.isNz === "true");
+        visibleRows.sort((first, second) =>
+          Number(filter === "all" ? first.dataset.overallRank : first.dataset.nzRank) -
+          Number(filter === "all" ? second.dataset.overallRank : second.dataset.nzRank)
+        );
+        for (const row of rows) row.hidden = filter === "nz" && row.dataset.isNz !== "true";
+        for (const row of visibleRows) body.append(row);
+
+        for (const filterButton of buttons) {
+          const isActive = filterButton === button;
+          filterButton.classList.toggle("is-active", isActive);
+          filterButton.setAttribute("aria-pressed", String(isActive));
+        }
+        count.textContent = filter === "nz" ? `${visibleRows.length} NZ pilots` : `${visibleRows.length} pilots`;
+        updateStickyHeader();
+      });
+    }
+  }
+</script>

@@ -10,17 +10,101 @@ export function getStaticPaths() {
 }
 
 const { pilot } = Astro.props;
-const bestPlace = [...pilot.appearances].sort((first, second) => first.position - second.position)[0];
+
+function ordinalPlace(position: number) {
+  const suffix = position === 11 || position === 12 || position === 13
+    ? "th"
+    : position % 10 === 1
+      ? "st"
+      : position % 10 === 2
+        ? "nd"
+        : position % 10 === 3
+          ? "rd"
+          : "th";
+  return `${position}${suffix}`;
+}
+
+const appearanceYears = Array.from(new Set(pilot.appearances.map((appearance) => Number.parseInt(appearance.year, 10))))
+  .sort((first, second) => first - second);
+const appearanceYearRanges: string[] = [];
+let rangeStart = appearanceYears[0];
+let rangeEnd = rangeStart;
+
+for (const year of appearanceYears.slice(1)) {
+  if (year === rangeEnd + 1) {
+    rangeEnd = year;
+  } else {
+    appearanceYearRanges.push(rangeStart === rangeEnd ? `${rangeStart}` : `${rangeStart}-${rangeEnd}`);
+    rangeStart = year;
+    rangeEnd = year;
+  }
+}
+if (appearanceYears.length > 0) {
+  appearanceYearRanges.push(rangeStart === rangeEnd ? `${rangeStart}` : `${rangeStart}-${rangeEnd}`);
+}
+
+const overallStats = [
+  ...(pilot.stats.wins > 0 ? [{ label: "WINS", value: pilot.stats.wins }] : []),
+  ...(pilot.stats.podiums > 0 ? [{ label: "PODIUMS", value: pilot.stats.podiums }] : []),
+  ...(pilot.stats.topFive > 0 ? [{ label: "TOP FIVE", value: pilot.stats.topFive }] : []),
+  ...(pilot.stats.topTen > pilot.stats.topFive ? [{ label: "TOP TEN", value: pilot.stats.topTen }] : []),
+  { label: "BEST FINISH", value: ordinalPlace(pilot.stats.bestPlace) },
+  { label: "AVERAGE PLACING", value: pilot.stats.averageFinish },
+];
+const nzStats = [
+  { label: "BEST NZ PLACING", value: ordinalPlace(pilot.stats.bestNzPlace) },
+  { label: "AVERAGE NZ RANK", value: Number(pilot.stats.averageNzPlace.toFixed(1)) },
+];
+const appearanceYearsLabel = appearanceYearRanges.join(", ");
 ---
 
-<BaseLayout title={`${pilot.name} | Pilot Results | Drone Racing New Zealand`} description={`${pilot.name} has ${pilot.appearances.length} New Zealand Open appearance${pilot.appearances.length === 1 ? "" : "s"}.`}>
-  <section class="page-hero pilot-detail-hero"><div class="container page-hero-content"><a class="back-link" href="/events">← ALL EVENTS</a><p class="eyebrow">PILOT ARCHIVE</p><h1>{pilot.name}</h1></div></section>
-  <section class="section section-light pilot-profile"><div class="container pilot-summary">
-    <div class="pilot-summary-card"><span>OPEN APPEARANCES</span><strong>{pilot.appearances.length}</strong></div>
-    <div class="pilot-summary-card"><span>BEST PLACING</span><strong>{bestPlace.position}{bestPlace.position === 11 || bestPlace.position === 12 || bestPlace.position === 13 ? "th" : bestPlace.position % 10 === 1 ? "st" : bestPlace.position % 10 === 2 ? "nd" : bestPlace.position % 10 === 3 ? "rd" : "th"}</strong></div>
+<BaseLayout title={`${pilot.name} | Pilot Results | Drone Racing New Zealand`} description={`${pilot.name} has ${pilot.stats.appearances} New Zealand Open appearance${pilot.stats.appearances === 1 ? "" : "s"}, with a best finish of ${ordinalPlace(pilot.stats.bestPlace)}.`}>
+  <section class="page-hero pilot-detail-hero"><div class="container page-hero-content"><a class="back-link" href="/events" data-pilot-back-link>← ALL EVENTS</a><p class="eyebrow">PILOT ARCHIVE {pilot.isNZ && " / NZ PILOT"}</p><h1>{pilot.name}</h1><p class="pilot-hero-summary">{pilot.stats.appearances} NZO Appearances <span>/</span> {appearanceYearsLabel}</p></div></section>
+  <section class="section section-light pilot-profile"><div class="container">
+    <div class="pilot-profile-heading"><div><p class="eyebrow eyebrow-dark">CAREER STATS</p><h2>Race record.</h2></div><p class="pilot-record-note">Calculated from recorded New Zealand Open results.</p></div>
+    <div class="pilot-stat-group"><p class="eyebrow eyebrow-dark pilot-stat-group-label">OVERALL NZ OPEN RESULTS</p><div class="pilot-summary">{overallStats.map((stat) => <div class="pilot-summary-card"><span>{stat.label}</span><strong>{stat.value}</strong></div>)}</div></div>
+    {pilot.isNZ && <div class="pilot-stat-group pilot-nz-stat-group">
+      <div class="pilot-stat-group-heading"><p class="eyebrow eyebrow-dark">NZ-ONLY STANDINGS</p><p class="pilot-nz-note">Placings compare pilots registered from NZ.</p></div>
+      <div class="pilot-summary">{nzStats.map((stat) => <div class="pilot-summary-card"><span>{stat.label}</span><strong>{stat.value}</strong></div>)}</div>
+    </div>}
+    {pilot.highlights.length > 0 && <section class="pilot-highlights" aria-labelledby="pilot-highlights-title">
+      <div class="pilot-highlights-heading"><h3 id="pilot-highlights-title">Notable Moments</h3></div>
+      <div class="pilot-highlights-grid">{pilot.highlights.map((highlight) => <article class="pilot-highlight-card"><p class="pilot-highlight-label">{highlight.label}</p><h4>{highlight.title}</h4><p>{highlight.description}</p></article>)}</div>
+    </section>}
   </div></section>
   <section class="archive-section pilot-history"><div class="container">
     <div class="archive-heading"><div><p class="eyebrow">RACE HISTORY</p><h2>New Zealand Open</h2></div></div>
-    <div class="archive-list">{pilot.appearances.map((appearance) => <a class="archive-row" href={`/events/nz-open-${appearance.year}`}><span class="archive-year">{appearance.year}</span><span class="archive-name">New Zealand Open</span><span class="archive-place">{appearance.tied ? "TIED " : ""}{appearance.position}{appearance.position === 11 || appearance.position === 12 || appearance.position === 13 ? "TH" : appearance.position % 10 === 1 ? "ST" : appearance.position % 10 === 2 ? "ND" : appearance.position % 10 === 3 ? "RD" : "TH"}</span><span class="archive-arrow">↗</span></a>)}</div>
+    <div class="archive-list">{pilot.appearances.map((appearance) => <a class="archive-row" href={`/events/nz-open-${appearance.year}`}><span class="archive-year">{appearance.year}</span><span class="archive-name">New Zealand Open</span><span class="archive-place"><span>{appearance.tied ? "TIED " : ""}{ordinalPlace(appearance.position).toUpperCase()}</span>{appearance.nzPosition !== null && <span class="archive-nz-place">NZ {ordinalPlace(appearance.nzPosition).toUpperCase()}</span>}</span><span class="archive-arrow">↗</span></a>)}</div>
   </div></section>
 </BaseLayout>
+
+<script>
+  const backLink = document.querySelector<HTMLAnchorElement>("[data-pilot-back-link]");
+  const returnFrom = new URLSearchParams(window.location.search).get("from");
+  let returnPath: string | undefined;
+
+  if (returnFrom === "pilots") {
+    returnPath = "/pilots/";
+    if (backLink) {
+      backLink.href = returnPath;
+      backLink.textContent = "← PILOT RANKINGS";
+    }
+  } else if (returnFrom && /^\d{4}$/.test(returnFrom)) {
+    returnPath = `/events/nz-open-${returnFrom}/`;
+    if (backLink) {
+      backLink.href = `${returnPath}#results`;
+      backLink.textContent = `← ${returnFrom} NZO RESULTS`;
+    }
+  }
+
+  if (backLink && returnPath && document.referrer) {
+    const referrer = new URL(document.referrer);
+    const referrerPath = referrer.pathname.replace(/\/?$/, "/");
+    if (referrer.origin === window.location.origin && referrerPath === returnPath) {
+      backLink.addEventListener("click", (event) => {
+        event.preventDefault();
+        window.history.back();
+      });
+    }
+  }
+</script>

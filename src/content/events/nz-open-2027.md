@@ -16,10 +16,3 @@ actionLinks:
     url: https://www.facebook.com/DRNZOpen
     color: "#286a8e"
 ---
-
-
-Three days of racing in Kumeū, Auckland.
-
-Hosted at Mach1FPV, with KiwiQuads returning as title sponsor.
-
-# More details to come.

@@ -1,231 +1,231 @@
-year,position,name,tied
-2019,1,FPV Doug,
-2019,2,Astro FPV,
-2019,3,Gang Gang,
-2019,4,Speed Demon,
-2019,5,BONES,
-2019,6,Philfy,
-2019,7,The Surgeon,
-2019,8,KUATO,
-2019,9,Steezy,
-2019,10,Fujin,
-2019,11,SALLAD,
-2019,12,Trumpbuster,
-2019,13,KAREAREA_IAN,
-2019,14,Sanson,
-2019,15,FPV Jack,
-2019,16,Joshnado,
-2019,17,Globetard,
-2019,18,Silence,
-2019,19,Chopper,
-2019,20,Dronewolf,
-2019,21,Spaztik,
-2019,22,CeeKay,
-2019,23,Voland,
-2019,24,Nods,
-2019,25,Heisenberg,
-2019,26,Macca NZ,
-2019,27,FARVA,
-2019,28,CammFPV,
-2019,29,TukFPV,
-2019,30,Firstin,
-2019,31,HippyFPV,
-2019,32,Nil,
-2019,33,AlexNZL,
-2020,1,BMS Thomas,
-2020,2,FPV Doug,
-2020,3,Tilted,
-2020,4,Uewepuep,
-2020,5,Gang Gang,
-2020,6,Astro FPV,
-2020,7,KUATO,
-2020,8,Philfy,
-2020,9,Spaztik,
-2020,10,Joshnado,
-2020,11,Thixis,
-2020,12,Speed Demon,
-2020,13,Toastie,
-2020,14,Silence,
-2020,15,Nil,
-2020,16,Risler,
-2020,17,PackinSave,
-2020,18,TroyStar,
-2020,19,Redalin,
-2020,20,On-Drae,
-2020,21,Rogue1,
-2020,22,Blaxii FPV,
-2020,23,Heepsy,
-2020,24,CammFPV,
-2020,25,Farva,
-2020,26,Super Dizzydi,
-2020,27,Ruru,
-2020,28,Spartica,
-2021,1,FPV Doug,
-2021,2,Gang Gang,
-2021,3,Spaztik,
-2021,4,Astro FPV,
-2021,5,KUATO,
-2021,6,Joshnado,
-2021,7,Speed Demon,
-2021,8,Krypto,
-2021,9,Risler,
-2021,10,Ruru,
-2021,11,Thixis,
-2021,12,Gallandro,
-2021,13,Redalin,
-2021,14,Heatsink,
-2021,15,Iceberg,true
-2021,15,Nil,true
-2021,17,Big B,true
-2021,17,Toastie,true
-2022,1,FPV Doug,
-2022,2,Speed Demon,
-2022,3,Krypto,
-2022,4,Gang Gang,
-2022,5,KUATO,
-2022,6,Philfy,
-2022,7,FPV Jack,
-2022,8,Risler,
-2022,9,Astro FPV,
-2022,10,Zeekay,
-2022,11,Ligg FPV,
-2022,12,Mad Mitch,
-2022,13,Thixis,
-2022,14,TEK FPV,
-2022,15,Redalin,
-2022,16,Nil,
-2022,17,Cookie-FPV,
-2022,18,Heatsink,
-2022,19,Ali,
-2022,20,Big B,
-2022,21,Phix,
-2023,1,BMS Thomas,
-2023,2,Krypto,
-2023,3,Speed Demon,
-2023,4,Ironoid,
-2023,5,Gang Gang,
-2023,6,KUATO,
-2023,7,Mad Mitch,
-2023,8,Risler,
-2023,9,DimSimFPV,
-2023,10,Justhappytobehere,
-2023,11,Zeekay,
-2023,12,Robo,
-2023,13,Seano,
-2023,14,Chazz,
-2023,15,Redalin,
-2023,16,Tek FPV,
-2023,17,Kestrel,
-2023,18,Cookie-FPV,
-2023,19,Phix,
-2023,20,Heatsink,
-2023,21,Big B,
-2023,22,Yeah Nah,
-2023,23,Mr_Death,
-2023,24,Nil,
-2024,1,BMS Thomas,
-2024,2,IQ0,
-2024,3,Heepsy,
-2024,4,JuicyFlick,
-2024,5,Krypto,
-2024,6,Davey FPV,
-2024,7,Red2Rotor,
-2024,8,Ironoid,
-2024,9,Wilf,
-2024,10,DimSim,
-2024,11,Julius,
-2024,12,KUATO,
-2024,13,Justhappytobehere,
-2024,14,FPV Doug,
-2024,15,Speed Demon,
-2024,16,Gang Gang,
-2024,17,Ibex,
-2024,18,Risler,
-2024,19,Joshnado,
-2024,20,Brodie Reed,
-2024,21,EB FPV,
-2024,22,CrazyBrain,
-2024,23,Mad Mitch,
-2024,24,Nug Nug,
-2024,25,Tek FPV,
-2024,26,Iceberg,
-2024,27,Spaztik,
-2024,28,Robo,
-2024,29,Ruru,
-2024,30,Thixis,
-2024,31,Kestrel,
-2024,32,Phix,
-2024,33,FPVCris,
-2024,34,Heatsink,
-2024,35,Clumsy FPV,
-2024,36,Nil,
-2025,1,BMS Thomas,
-2025,2,IQ0,
-2025,3,Wilf,
-2025,4,Ironoid,
-2025,5,Sloogus,
-2025,6,FPV Doug,
-2025,7,JuicyFlick,
-2025,8,Red2Rotor,
-2025,9,EB FPV,
-2025,10,Q-Switch,
-2025,11,SQuiD,
-2025,12,MirellaFPV,
-2025,13,Krypto,
-2025,14,Crazybrain,
-2025,15,KUATO,
-2025,16,MacDaddy,
-2025,17,Zenith,
-2025,18,Redalin,
-2025,19,Risler,
-2025,20,Fizz,
-2025,21,Ibex,
-2025,22,Speed Demon,
-2025,23,Iceberg,
-2025,24,AeroplaneJelly,
-2025,25,Bob9,
-2025,26,Robo,
-2025,27,Brodie Reed,
-2025,28,Mad Mitch,
-2025,29,TekFPV,
-2025,30,Willman,
-2025,31,Phix,
-2025,32,Nug Nug,
-2025,33,Hopper FPV,
-2025,34,Fazented,
-2025,35,Heatsink,
-2025,36,Red Dog,
-2025,37,Buglish,
-2025,38,Cookie-FPV,
-2025,39,Kiwi,
-2025,40,Nil,
-2025,41,SnapperFPV,
-2025,42,Papa Bear,
-2026,1,BMS Thomas,
-2026,2,Krypto,
-2026,3,Sloogus,
-2026,4,RCsmoothing,
-2026,5,Crazybrain,
-2026,6,JuicyFlick,
-2026,7,KUATO,
-2026,8,Jordamson,
-2026,9,Joey,
-2026,10,MacDaddy,
-2026,11,Voland,
-2026,12,Joshnado,
-2026,13,Kiwi,
-2026,14,Zenith,
-2026,15,Shpinny,
-2026,16,Redalin,
-2026,17,Speed Demon,
-2026,18,Robo,
-2026,19,Nil,
-2026,20,Nugget,
-2026,21,Fazented,
-2026,22,Phix,
-2026,23,ClumsyFPV,
-2026,24,Atlas,
-2026,25,Buglish,
-2026,26,Heatsink,
-2026,27,P-Bee,
-2026,28,Radar,
+year,position,name,tied,IsNZ
+2019,1,FPV Doug,,true
+2019,2,Astro FPV,,false
+2019,3,Gang Gang,,true
+2019,4,Speed Demon,,true
+2019,5,BONES,,false
+2019,6,Philfy,,false
+2019,7,The Surgeon,,false
+2019,8,KUATO,,true
+2019,9,Steezy,,false
+2019,10,Fujin,,false
+2019,11,SALLAD,,false
+2019,12,Trumpbuster,,false
+2019,13,KAREAREA_IAN,,true
+2019,14,Sanson,,false
+2019,15,FPV Jack,,false
+2019,16,Joshnado,,true
+2019,17,Globetard,,false
+2019,18,Silence,,false
+2019,19,Chopper,,false
+2019,20,Dronewolf,,false
+2019,21,Spaztik,,false
+2019,22,CeeKay,,false
+2019,23,Voland,,true
+2019,24,Nods,,false
+2019,25,Heisenberg,,false
+2019,26,Macca NZ,,false
+2019,27,FARVA,,false
+2019,28,CammFPV,,false
+2019,29,TukFPV,,false
+2019,30,Firstin,,false
+2019,31,HippyFPV,,false
+2019,32,Nil,,true
+2019,33,AlexNZL,,false
+2020,1,BMS Thomas,,false
+2020,2,FPV Doug,,true
+2020,3,Tilted,,false
+2020,4,Uewepuep,,false
+2020,5,Gang Gang,,true
+2020,6,Astro FPV,,false
+2020,7,KUATO,,true
+2020,8,Philfy,,false
+2020,9,Spaztik,,false
+2020,10,Joshnado,,true
+2020,11,Thixis,,false
+2020,12,Speed Demon,,true
+2020,13,Toastie,,false
+2020,14,Silence,,false
+2020,15,Nil,,true
+2020,16,Risler,,true
+2020,17,PackinSave,,false
+2020,18,TroyStar,,false
+2020,19,Redalin,,true
+2020,20,On-Drae,,false
+2020,21,Rogue1,,false
+2020,22,Blaxii FPV,,false
+2020,23,Heepsy,,false
+2020,24,CammFPV,,false
+2020,25,Farva,,false
+2020,26,Super Dizzydi,,false
+2020,27,Ruru,,false
+2020,28,Spartica,,false
+2021,1,FPV Doug,,true
+2021,2,Gang Gang,,true
+2021,3,Spaztik,,false
+2021,4,Astro FPV,,false
+2021,5,KUATO,,true
+2021,6,Joshnado,,true
+2021,7,Speed Demon,,true
+2021,8,Krypto,,true
+2021,9,Risler,,true
+2021,10,Ruru,,false
+2021,11,Thixis,,false
+2021,12,Gallandro,,false
+2021,13,Redalin,,true
+2021,14,Heatsink,,true
+2021,15,Iceberg,true,false
+2021,15,Nil,true,true
+2021,17,Big B,true,false
+2021,17,Toastie,true,false
+2022,1,FPV Doug,,true
+2022,2,Speed Demon,,true
+2022,3,Krypto,,true
+2022,4,Gang Gang,,true
+2022,5,KUATO,,true
+2022,6,Philfy,,false
+2022,7,FPV Jack,,false
+2022,8,Risler,,true
+2022,9,Astro FPV,,false
+2022,10,Zeekay,,false
+2022,11,Ligg FPV,,false
+2022,12,Mad Mitch,,true
+2022,13,Thixis,,false
+2022,14,TEK FPV,,true
+2022,15,Redalin,,true
+2022,16,Nil,,true
+2022,17,Cookie-FPV,,true
+2022,18,Heatsink,,true
+2022,19,Ali,,false
+2022,20,Big B,,false
+2022,21,Phix,,true
+2023,1,BMS Thomas,,false
+2023,2,Krypto,,true
+2023,3,Speed Demon,,true
+2023,4,Ironoid,,false
+2023,5,Gang Gang,,true
+2023,6,KUATO,,true
+2023,7,Mad Mitch,,true
+2023,8,Risler,,true
+2023,9,DimSimFPV,,false
+2023,10,Justhappytobehere,,false
+2023,11,Zeekay,,false
+2023,12,Robo,,true
+2023,13,Seano,,false
+2023,14,Chazz,,false
+2023,15,Redalin,,true
+2023,16,Tek FPV,,true
+2023,17,Kestrel,,true
+2023,18,Cookie-FPV,,true
+2023,19,Phix,,true
+2023,20,Heatsink,,true
+2023,21,Big B,,false
+2023,22,Yeah Nah,,false
+2023,23,Mr_Death,,true
+2023,24,Nil,,true
+2024,1,BMS Thomas,,false
+2024,2,IQ0,,false
+2024,3,Heepsy,,false
+2024,4,JuicyFlick,,true
+2024,5,Krypto,,true
+2024,6,Davey FPV,,false
+2024,7,Red2Rotor,,false
+2024,8,Ironoid,,false
+2024,9,Wilf,,false
+2024,10,DimSim,,false
+2024,11,Julius,,true
+2024,12,KUATO,,true
+2024,13,Justhappytobehere,,false
+2024,14,FPV Doug,,true
+2024,15,Speed Demon,,true
+2024,16,Gang Gang,,true
+2024,17,Ibex,,false
+2024,18,Risler,,true
+2024,19,Joshnado,,true
+2024,20,Brodie Reed,,true
+2024,21,EB FPV,,true
+2024,22,CrazyBrain,,true
+2024,23,Mad Mitch,,true
+2024,24,Nug Nug,,false
+2024,25,Tek FPV,,true
+2024,26,Iceberg,,false
+2024,27,Spaztik,,false
+2024,28,Robo,,true
+2024,29,Ruru,,false
+2024,30,Thixis,,false
+2024,31,Kestrel,,true
+2024,32,Phix,,true
+2024,33,FPVCris,,false
+2024,34,Heatsink,,true
+2024,35,Clumsy FPV,,true
+2024,36,Nil,,true
+2025,1,BMS Thomas,,false
+2025,2,IQ0,,false
+2025,3,Wilf,,false
+2025,4,Ironoid,,false
+2025,5,Sloogus,,true
+2025,6,FPV Doug,,true
+2025,7,JuicyFlick,,true
+2025,8,Red2Rotor,,false
+2025,9,EB FPV,,true
+2025,10,Q-Switch,,false
+2025,11,SQuiD,,false
+2025,12,MirellaFPV,,false
+2025,13,Krypto,,true
+2025,14,Crazybrain,,true
+2025,15,KUATO,,true
+2025,16,MacDaddy,,false
+2025,17,Zen,,true
+2025,18,Redalin,,true
+2025,19,Risler,,true
+2025,20,Fizz,,false
+2025,21,Ibex,,false
+2025,22,Speed Demon,,true
+2025,23,Iceberg,,false
+2025,24,AeroplaneJelly,,false
+2025,25,Bob9,,false
+2025,26,Robo,,true
+2025,27,Brodie Reed,,true
+2025,28,Mad Mitch,,true
+2025,29,TekFPV,,true
+2025,30,Willman,,false
+2025,31,Phix,,true
+2025,32,Nug Nug,,false
+2025,33,Hopper FPV,,false
+2025,34,Fazented,,true
+2025,35,Heatsink,,true
+2025,36,Red Dog,,false
+2025,37,Buglish,,true
+2025,38,Cookie-FPV,,true
+2025,39,Kiwi,,true
+2025,40,Nil,,true
+2025,41,SnapperFPV,,false
+2025,42,Papa Bear,,false
+2026,1,BMS Thomas,,false
+2026,2,Krypto,,true
+2026,3,Sloogus,,true
+2026,4,RCsmoothing,,true
+2026,5,Crazybrain,,true
+2026,6,JuicyFlick,,true
+2026,7,KUATO,,true
+2026,8,Jordamson,,true
+2026,9,Joey,,false
+2026,10,MacDaddy,,false
+2026,11,Voland,,true
+2026,12,Joshnado,,true
+2026,13,Kiwi,,true
+2026,14,Zen,,true
+2026,15,Shpinny,,true
+2026,16,Redalin,,true
+2026,17,Speed Demon,,true
+2026,18,Robo,,true
+2026,19,Nil,,true
+2026,20,Nugget,,true
+2026,21,Fazented,,true
+2026,22,Phix,,true
+2026,23,ClumsyFPV,,true
+2026,24,Atlas,,true
+2026,25,Buglish,,true
+2026,26,Heatsink,,true
+2026,27,P-Bee,,true
+2026,28,Radar,,true
