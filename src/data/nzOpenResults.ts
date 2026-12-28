@@ -59,7 +59,9 @@ function parseCsv(source: string): string[][] {
     } else if ((character === "\n" || character === "\r") && !quoted) {
       if (character === "\r" && source[index + 1] === "\n") index++;
       row.push(field);
-      if (row.some((value) => value.length > 0)) rows.push(row);
+      if (row.some((value) => value.length > 0) && !row[0].trimStart().startsWith("#")) {
+        rows.push(row);
+      }
       row = [];
       field = "";
     } else {
@@ -69,7 +71,7 @@ function parseCsv(source: string): string[][] {
 
   if (field.length > 0 || row.length > 0) {
     row.push(field);
-    rows.push(row);
+    if (!row[0].trimStart().startsWith("#")) rows.push(row);
   }
   return rows;
 }
